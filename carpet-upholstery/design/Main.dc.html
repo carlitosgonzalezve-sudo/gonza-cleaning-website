@@ -64,10 +64,7 @@ input,select,textarea{font:inherit}
 <p style="margin: 0; font-size: 15px; font-weight: 600; color: #FFFFFF">Carpet <span style="color: #12AFE0">·</span> Upholstery <span style="color: #12AFE0">·</span> Mattresses <span style="color: #12AFE0">·</span> Pet Stains <span style="color: #12AFE0">·</span> Stairs</p>
 </div>
 <div class="heroimg" style="position: relative; min-height: 520px; border-radius: 28px 28px 28px 120px; overflow: hidden; background: radial-gradient(120% 90% at 70% 20%, #2A5C9A 0%, #0F3A74 45%, #0A2D60 100%); border: 1px solid #2A5287; display: flex; align-items: center; justify-content: center">
-<div style="text-align: center; color: #A9C3E3; font-size: 14px; max-width: 320px; display: flex; flex-direction: column; align-items: center; gap: 12px">
-<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#7FA6D6" stroke-width="1.5" aria-hidden="true"><path d="M4 7h3l2-2.5h6L17 7h3v12H4z"/><circle cx="12" cy="13" r="3.6"/></svg>
-Hero photo: freshly cleaned living room or you working on a carpet (ambient photo 1 or 4)
-</div>
+<img src="/_blob/7102748236a23c87f85a81e94969e663" alt="Freshly cleaned living room carpet with grooming lines" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
 <div style="position: absolute; left: 24px; bottom: 24px; background: #FFFFFF; color: #062451; border-radius: 18px; padding: 14px 18px; display: flex; align-items: center; gap: 12px; box-shadow: 0 16px 36px rgba(0,0,0,0.25)">
 <span style="font-family: Montserrat, Arial, sans-serif; font-weight: 800; font-size: 30px; line-height: 1">5.0</span>
 <span style="font-size: 13px; line-height: 1.35"><span style="color: #12AFE0; letter-spacing: 2px">★★★★★</span><br>Gonza Cleaning on Google</span>
@@ -98,7 +95,7 @@ Hero photo: freshly cleaned living room or you working on a carpet (ambient phot
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 22px">
 <sc-for list="{{services}}" as="s" hint-placeholder-count="4">
 <article style="border: 1px solid #E3ECF4; border-radius: 22px; background: #FFFFFF; box-shadow: 0 14px 36px rgba(6,36,81,0.08); overflow: hidden; display: flex; flex-direction: column">
-<div style="height: 190px; background: linear-gradient(160deg, #E6F5FC, #CFE6F4); display: flex; align-items: center; justify-content: center; text-align: center; padding: 20px; font-size: 13px; color: #43536B">{{s.photo}}</div>
+<img src="{{s.photo}}" alt="{{s.alt}}" style="height: 210px; width: 100%; object-fit: cover; display: block">
 <div style="padding: 24px 24px 26px; display: flex; flex-direction: column; gap: 10px; flex: 1">
 <p style="margin: 0; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #0B6E99; font-weight: 700">{{s.kicker}}</p>
 <h3 style="margin: 0; font-family: Montserrat, Arial, sans-serif; font-weight: 700; font-size: 21px; line-height: 1.2; color: #062451">{{s.title}}</h3>
@@ -146,6 +143,14 @@ Hero photo: freshly cleaned living room or you working on a carpet (ambient phot
 <p style="margin: 0; color: #C9D6E8; font-size: 17px">Every photo is from a Gonza job, untouched. No stock images, no filters.</p>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 24px">
+<figure style="margin: 0; background: #0C3166; border: 1px solid #1E4A85; border-radius: 22px; overflow: hidden">
+<div style="position: relative; height: 280px">
+<img src="/_blob/1045fbfc6431b3e9f6620e6a912031f3" alt="Sample before and after of a living room carpet" style="width: 100%; height: 100%; object-fit: cover; display: block">
+<span style="position: absolute; top: 14px; right: 14px; background: #FFD24D; color: #2B1E00; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; padding: 6px 10px; border-radius: 8px">SAMPLE · replace before publishing</span>
+<span style="position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; background: #FFFFFF; border-radius: 999px; overflow: hidden; font-size: 13px; font-weight: 700; box-shadow: 0 6px 18px rgba(0,0,0,0.25)"><span style="padding: 8px 16px; background: #062451; color: #FFFFFF">Before</span><span style="padding: 8px 16px; color: #062451">After</span></span>
+</div>
+<figcaption style="padding: 16px 20px; display: flex; justify-content: space-between; gap: 12px; font-size: 14px"><span style="color: #12AFE0; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; font-size: 12px">Carpet</span><span style="color: #C9D6E8">Living room</span></figcaption>
+</figure>
 <sc-for list="{{results}}" as="r" hint-placeholder-count="3">
 <figure style="margin: 0; background: #0C3166; border: 1px solid #1E4A85; border-radius: 22px; overflow: hidden">
 <div style="position: relative; height: 280px; display: flex">
@@ -159,7 +164,7 @@ Hero photo: freshly cleaned living room or you working on a carpet (ambient phot
 </sc-for>
 </div>
 <div style="margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); border: 1px solid #1E4A85; border-radius: 24px; overflow: hidden">
-<div style="min-height: 300px; background: radial-gradient(100% 100% at 30% 30%, #2A5C9A, #0C3166); display: flex; align-items: center; justify-content: center; text-align: center; color: #A9C3E3; font-size: 14px; padding: 24px">Photo: your extraction machine, hoses and tools, neatly organized</div>
+<img src="/_blob/15e00324b956f5d78faa07df369fad2e" alt="Open cargo van with extraction machines, hoses and air movers neatly organized" style="width: 100%; height: 100%; min-height: 300px; object-fit: cover; display: block">
 <div style="padding: 40px 36px; display: flex; flex-direction: column; justify-content: center; gap: 14px; background: #0C3166">
 <p style="margin: 0; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #12AFE0; font-weight: 700">Professional equipment</p>
 <h3 style="margin: 0; font-family: Montserrat, Arial, sans-serif; font-weight: 800; font-size: 28px; line-height: 1.15">Prepared for every job.</h3>
@@ -348,17 +353,17 @@ class Component extends DCLogic {
     return {
       stats: [ { big: '5.0 ★ Google', small: 'Gonza Cleaning Services' }, { big: 'Owner-operated', small: 'Same person, every job' }, { big: 'Same-day quotes', small: 'Text a photo' }, { big: '[Insured]', small: 'Confirm before publishing' } ],
       services: [
-        { photo: 'Ambient photo 1: carpet extraction', kicker: 'Carpet', title: 'Deep clean, refined finish.', body: 'Bedrooms, living rooms, hallways and stairs. Traffic lanes pre-treated, fibers groomed.', price: 'From $50 / room' },
-        { photo: 'Ambient photo 2: sofa cushion close-up', kicker: 'Upholstery', title: 'Care for the pieces you live with.', body: 'Sofas, sectionals, loveseats, recliners and dining chairs. Fabric tested first.', price: 'From $50 / piece' },
-        { photo: 'Ambient photo 3: mattress cleaning', kicker: 'Mattresses', title: 'Fresh where you sleep.', body: 'Deep clean and deodorize to lift sweat, dust and odors. Both sides on request.', price: 'From $70' },
-        { photo: 'Photo: pet stain treatment (your own job)', kicker: 'Pet stain & odor', title: 'Targeted care, visible results.', body: 'Enzyme treatment for urine spots and odors, quoted honestly before we start.', price: '+$25 / room' }
+        { photo: '/_blob/c1bce917fea5fec7b35398064a1df582', alt: 'Technician cleaning a beige carpet with a hot-water extraction wand', kicker: 'Carpet', title: 'Deep clean, refined finish.', body: 'Bedrooms, living rooms, hallways and stairs. Traffic lanes pre-treated, fibers groomed.', price: 'From $50 / room' },
+        { photo: '/_blob/6643f93b9c8b97a39f1403ca769338e0', alt: 'Gloved hands cleaning a gray sofa cushion with an upholstery tool', kicker: 'Upholstery', title: 'Care for the pieces you live with.', body: 'Sofas, sectionals, loveseats, recliners and dining chairs. Fabric tested first.', price: 'From $50 / piece' },
+        { photo: '/_blob/b68badd110539e1e021ae4a4a91b93ea', alt: 'Handheld extraction tool cleaning a white mattress', kicker: 'Mattresses', title: 'Fresh where you sleep.', body: 'Deep clean and deodorize to lift sweat, dust and odors. Both sides on request.', price: 'From $70' },
+        { photo: '/_blob/0ecd239e866972a147a22ca64a2c753e', alt: 'Pre-treatment sprayed on a pet stain, golden retriever in the background', kicker: 'Pet stain & odor', title: 'Targeted care, visible results.', body: 'Enzyme treatment for urine spots and odors, quoted honestly before we start.', price: '+$25 / room' }
       ],
       prices: [
         { from: 'From $50 per room', title: 'Carpet', items: [ { name: 'Room (up to ~200 sq ft)', price: '$50' }, { name: 'Hallway', price: '$25' }, { name: 'Stairs', price: '$4 / step' }, { name: 'Pet treatment', price: '+$25 / room' } ] },
         { from: 'From $50 per piece', title: 'Upholstery', items: [ { name: 'Armchair', price: '$50' }, { name: 'Loveseat', price: '$90' }, { name: '3-seat sofa', price: '$120' }, { name: 'Sectional', price: '$40 / seat' }, { name: 'Dining chair', price: '$15' } ] },
         { from: 'From $70 per mattress', title: 'Mattresses', items: [ { name: 'Twin', price: '$70' }, { name: 'Queen', price: '$90' }, { name: 'King', price: '$110' } ] }
       ],
-      results: [ { kind: 'Carpet', place: 'Your first job, e.g. Raleigh' }, { kind: 'Sectional', place: 'e.g. Cary' }, { kind: 'Mattress', place: 'e.g. Durham' } ],
+      results: [ { kind: 'Sectional', place: 'e.g. Cary' }, { kind: 'Mattress', place: 'e.g. Durham' } ],
       steps: [
         { num: '01', title: 'Inspect & walk through', body: 'We look at every area together, test the fabric and agree on the price and what to expect.' },
         { num: '02', title: 'Pre-treat', body: 'Spots, traffic lanes and odors get a targeted treatment to loosen what is set in.' },
