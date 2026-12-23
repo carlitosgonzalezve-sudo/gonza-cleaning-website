@@ -10,3 +10,12 @@
     var q = document.getElementById('quote'); if (q) q.scrollIntoView({ behavior: 'smooth' });
   });
 })();
+/* "Get my quote" on a service card ticks that service in the quote form. */
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[data-pick]');
+  if (!a) return;
+  var v = a.getAttribute('data-pick');
+  document.querySelectorAll('#quote input[type=checkbox]').forEach(function (c) {
+    if (c.value === v && !c.checked) { c.checked = true; c.dispatchEvent(new Event('change', { bubbles: true })); }
+  });
+});

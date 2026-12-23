@@ -201,7 +201,7 @@ input,select,textarea{font:inherit}
 <p style="margin: 0; color: #43536B; font-size: 15px">{{s.body}}</p>
 <div style="margin-top: auto; padding-top: 14px; border-top: 1px solid #E3ECF4; display: flex; justify-content: space-between; align-items: center; gap: 10px">
 <span style="font-weight: 700; color: #062451; font-size: 15px; white-space: nowrap">{{s.price}}</span>
-<a href="#services" style="font-size: 14px; font-weight: 700; color: #0B6E99; text-decoration: none; white-space: nowrap">Learn more →</a>
+<a href="#quote" data-pick="{{s.pick}}" style="font-size: 14px; font-weight: 700; color: #0B6E99; text-decoration: none; white-space: nowrap">Get my quote →</a>
 </div>
 </div>
 </article>
@@ -415,12 +415,12 @@ input,select,textarea{font:inherit}
 <section style="background: #12AFE0; color: #04193A">
 <div style="max-width: 1240px; margin: 0 auto; padding: 64px 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
 <div>
-<h2 style="margin: 0 0 6px; font-family: 'Plus Jakarta Sans', Arial, sans-serif; font-weight: 800; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.1">Snap a photo. Get a price today.</h2>
-<p style="margin: 0; font-size: 17px; font-weight: 500">Text a picture of the room or the furniture to (984) 333-8199.</p>
+<h2 style="margin: 0 0 6px; font-family: 'Plus Jakarta Sans', Arial, sans-serif; font-weight: 800; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.1">See your price, then pick a time.</h2>
+<p style="margin: 0; font-size: 17px; font-weight: 500">Text a photo or send the form. Your price is confirmed before we start, and card payments are charged only after the job.</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
-<a href="sms:+19843338199" style="background: #062451; color: #FFFFFF; text-decoration: none; padding: 18px 32px; border-radius: 999px; font-weight: 700">Text a Photo</a>
-<a href="tel:+19843338199" style="border: 2px solid #062451; color: #062451; text-decoration: none; padding: 16px 28px; border-radius: 999px; font-weight: 700">Call (984) 333-8199</a>
+<a href="#quote" style="background: #062451; color: #FFFFFF; text-decoration: none; padding: 18px 32px; border-radius: 999px; font-weight: 700">Get My Free Quote</a>
+<a href="sms:+19843338199" style="border: 2px solid #062451; color: #062451; text-decoration: none; padding: 16px 28px; border-radius: 999px; font-weight: 700">Text a Photo</a>
 </div>
 </div>
 </section>
@@ -490,7 +490,7 @@ class Component extends DCLogic {
         { title: 'Pet dander & hair', body: 'Dander works deep into fabric and carpet and keeps causing sneezes long after you vacuum.', icon: 'M8 7a2 2 0 1 0 0-.1M16 7a2 2 0 1 0 0-.1M5 12a2 2 0 1 0 0-.1M19 12a2 2 0 1 0 0-.1M12 13c3 0 5 3 5 5a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2c0-2 2-5 5-5z' },
         { title: 'Ground-in dirt', body: 'Soil packed into the fibers wears them down like sandpaper, so carpet and upholstery age faster.', icon: 'M4 18h16M6 14h12M8 10h8M10 6h4' }
       ],
-      heroChecks: ['Card is only charged after the job', 'Price confirmed before we start', 'Kid & pet friendly products'],
+      heroChecks: ['Card charged only after the job', 'Price confirmed before we start', 'Kid & pet friendly products'],
       marquee: (() => { const w = ['Sofas', 'Sectionals', 'Mattresses', 'Carpet', 'Area rugs', 'Pet stains', 'Hot water extraction']; return w.concat(w); })(),
       step1: !sent && step === 1,
       step2: !sent && step === 2,
@@ -524,10 +524,10 @@ class Component extends DCLogic {
       toggleMenu: () => this.setState({ menuOpen: !open }),
       stats: [ { big: '5.0 ★ Google', small: 'Gonza Cleaning Services' }, { big: 'Owner-operated', small: 'Same person, every job' }, { big: 'Up to 200°F', small: 'Hot-water extraction' }, { big: '10% off', small: 'Your first cleaning' } ],
       services: [
-        { photo: '/_blob/c1bce917fea5fec7b35398064a1df582', alt: 'Technician cleaning a beige carpet with a hot-water extraction wand', kicker: 'Carpet', title: 'Deep clean, refined finish.', body: 'Bedrooms, living rooms, hallways and stairs. Traffic lanes pre-treated, fibers groomed.', price: 'Free quote' },
-        { photo: '/_blob/6643f93b9c8b97a39f1403ca769338e0', alt: 'Gloved hands cleaning a gray sofa cushion with an upholstery tool', kicker: 'Upholstery', title: 'Care for the pieces you live with.', body: 'Sofas, sectionals, loveseats, recliners and dining chairs. Fabric tested first.', price: 'Free quote' },
-        { photo: '/_blob/b68badd110539e1e021ae4a4a91b93ea', alt: 'Handheld extraction tool cleaning a white mattress', kicker: 'Mattresses', title: 'Fresh where you sleep.', body: 'Deep clean and deodorize to lift sweat, dust and odors. Both sides on request.', price: 'Free quote' },
-        { photo: '/_blob/0ecd239e866972a147a22ca64a2c753e', alt: 'Pre-treatment sprayed on a pet stain, golden retriever in the background', kicker: 'Pet stain & odor', title: 'Targeted care, visible results.', body: 'Enzyme treatment for urine spots and odors, quoted honestly before we start.', price: 'Free quote' }
+        { photo: '/_blob/c1bce917fea5fec7b35398064a1df582', alt: 'Technician cleaning a beige carpet with a hot-water extraction wand', kicker: 'Carpet', pick: 'Carpet', title: 'Deep clean, refined finish.', body: 'Bedrooms, living rooms, hallways and stairs. Traffic lanes pre-treated, fibers groomed.', price: 'Free quote' },
+        { photo: '/_blob/6643f93b9c8b97a39f1403ca769338e0', alt: 'Gloved hands cleaning a gray sofa cushion with an upholstery tool', kicker: 'Upholstery', pick: 'Sofa / upholstery', title: 'Care for the pieces you live with.', body: 'Sofas, sectionals, loveseats, recliners and dining chairs. Fabric tested first.', price: 'Free quote' },
+        { photo: '/_blob/b68badd110539e1e021ae4a4a91b93ea', alt: 'Handheld extraction tool cleaning a white mattress', kicker: 'Mattresses', pick: 'Mattress', title: 'Fresh where you sleep.', body: 'Deep clean and deodorize to lift sweat, dust and odors. Both sides on request.', price: 'Free quote' },
+        { photo: '/_blob/0ecd239e866972a147a22ca64a2c753e', alt: 'Pre-treatment sprayed on a pet stain, golden retriever in the background', kicker: 'Pet stain & odor', pick: 'Pet stains / odor', title: 'Targeted care, visible results.', body: 'Enzyme treatment for urine spots and odors, quoted honestly before we start.', price: 'Free quote' }
       ],
       prices: [
         { from: 'From $50 per room', title: 'Carpet', items: [ { name: 'Room (up to ~200 sq ft)', price: '$50' }, { name: 'Hallway', price: '$25' }, { name: 'Stairs', price: '$4 / step' }, { name: 'Pet treatment', price: '+$25 / room' } ] },
