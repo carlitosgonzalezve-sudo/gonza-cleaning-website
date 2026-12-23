@@ -217,10 +217,10 @@ input,select,textarea{font:inherit}
 <h2 style="margin: 0 0 14px; font-family: 'Plus Jakarta Sans', Arial, sans-serif; font-weight: 800; font-size: clamp(32px, 4.2vw, 48px); line-height: 1.08">See the difference a deep clean makes.</h2>
 <p style="margin: 0; color: #C9D6E8; font-size: 17px">Hot-water extraction lifts the dirt, oils and odors that vacuuming leaves behind.</p>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 22px">
+<div style="max-width: 980px; margin: 0 auto">
 <sc-for list="{{baCards}}" as="c" hint-placeholder-count="3">
-<figure style="margin: 0; background: #0C3166; border: 1px solid #1E4A85; border-radius: 24px; overflow: hidden">
-<div data-ba id="{{c.id}}" style="position: relative; aspect-ratio: 4 / 4.2; overflow: hidden; touch-action: pan-y; cursor: ew-resize; user-select: none; -webkit-user-select: none">
+<figure style="margin: 0; background: #0C3166; border: 1px solid #1E4A85; border-radius: 24px; overflow: hidden; {{c.show}}">
+<div data-ba id="{{c.id}}" style="position: relative; aspect-ratio: 16 / 10; overflow: hidden; touch-action: pan-y; cursor: ew-resize; user-select: none; -webkit-user-select: none">
 <img src="{{c.after}}" alt="{{c.alt}}" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; object-position: {{c.pos}}">
 <div data-ba-before style="position: absolute; inset: 0; clip-path: inset(0 50% 0 0)">
 <img src="{{c.before}}" alt="" aria-hidden="true" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; object-position: {{c.pos}}; {{c.filter}}">
@@ -239,6 +239,11 @@ input,select,textarea{font:inherit}
 </figcaption>
 </figure>
 </sc-for>
+<div style="display: flex; justify-content: center; align-items: center; gap: 6px; margin-top: 18px">
+<sc-for list="{{baDots}}" as="d" hint-placeholder-count="3">
+<button type="button" onClick="{{d.pick}}" aria-label="Show {{d.name}}" style="width: 44px; height: 44px; border: 0; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center; cursor: pointer"><span style="{{d.style}}"></span></button>
+</sc-for>
+</div>
 </div>
 <div style="display: none">
 <figure style="margin: 0">
@@ -505,10 +510,11 @@ class Component extends DCLogic {
       sendHero: (e) => { e.preventDefault(); this.setState({ heroSent: true }); },
       baTabs: ba.map((t, i) => ({ name: t.name, pick: () => this.setState({ baTab: i }), style: 'border-radius: 999px; padding: 11px 22px; font-weight: 700; font-size: 14px; cursor: pointer; font-family: inherit; min-height: 44px; ' + (i === tab ? 'background: #12AFE0; color: #04193A; border: 1.5px solid #12AFE0' : 'background: transparent; color: #FFFFFF; border: 1.5px solid #2A5287') })),
       baCards: [
-        { id: 'ba-sofa', name: 'Sofa', caption: 'Cushions, arms and backs refreshed.', after: '/_blob/6643f93b9c8b97a39f1403ca769338e0', before: '/_blob/6643f93b9c8b97a39f1403ca769338e0', pos: 'center', fake: true, filter: 'filter: saturate(0.6) sepia(0.45) brightness(0.8) contrast(0.92)', alt: 'Sofa cushion after deep cleaning' },
+        { id: 'ba-sofa', name: 'Sofa', caption: 'Cushions, arms and backs refreshed.', after: 'assets/img/sofa-after.jpg', before: 'assets/img/sofa-before.jpg', pos: 'center', fake: false, filter: '', alt: 'Beige sofa after deep cleaning' },
         { id: 'ba-carpet', name: 'Carpet', caption: 'Traffic lanes and spots lifted.', after: 'assets/img/carpet-after.jpg', before: 'assets/img/carpet-before.jpg', pos: 'center 70%', fake: false, filter: '', alt: 'Living room carpet after deep cleaning' },
         { id: 'ba-mattress', name: 'Mattress', caption: 'Sweat, dust and odors drawn out.', after: '/_blob/b68badd110539e1e021ae4a4a91b93ea', before: '/_blob/b68badd110539e1e021ae4a4a91b93ea', pos: 'center', fake: true, filter: 'filter: saturate(0.6) sepia(0.45) brightness(0.8) contrast(0.92)', alt: 'Mattress after deep cleaning' }
-      ],
+      ].map((c, i) => Object.assign(c, { show: i === tab ? '' : 'display: none' })),
+      baDots: ['Sofa', 'Carpet', 'Mattress'].map((n, i) => ({ name: n, pick: () => this.setState({ baTab: i }), style: 'display: block; height: 12px; border-radius: 999px; transition: width .2s; ' + (i === tab ? 'width: 34px; background: #12AFE0' : 'width: 12px; background: #2A5287') })),
       baPhoto: ba[tab].photo,
       baBefore: cur.before || cur.photo,
       baFake: !cur.before,
