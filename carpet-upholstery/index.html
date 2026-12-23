@@ -365,31 +365,11 @@ input,select,textarea{font:inherit}
 </figcaption>
 </figure>
 
-<figure style="margin: 0; background: #0C3166; border: 1px solid #1E4A85; border-radius: 24px; overflow: hidden; display: none">
-<div data-ba="" id="ba-mattress" style="position: relative; aspect-ratio: 16 / 10; overflow: hidden; touch-action: pan-y; cursor: ew-resize; user-select: none; -webkit-user-select: none">
-<img src="assets/img/mattress-after.jpg" alt="Mattress after deep cleaning" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; object-position: center 65%">
-<div data-ba-before="" style="position: absolute; inset: 0; clip-path: inset(0 50% 0 0)">
-<img src="assets/img/mattress-before.jpg" alt="" aria-hidden="true" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; object-position: center 65%; ">
-
-</div>
-<div data-ba-line="" style="position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; margin-left: -1.5px; background: #FFFFFF; box-shadow: 0 0 14px rgba(0,0,0,0.45); pointer-events: none"><span aria-hidden="true" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 48px; height: 48px; border-radius: 999px; background: #FFFFFF; box-shadow: 0 8px 24px rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#062451" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"></path></svg></span></div>
-<span style="position: absolute; top: 14px; font-size: 11px; font-weight: 800; letter-spacing: 0.12em; padding: 6px 10px; border-radius: 8px; left: 14px; background: rgba(4,25,58,0.85); color: #FFFFFF">BEFORE</span>
-<span style="position: absolute; top: 14px; font-size: 11px; font-weight: 800; letter-spacing: 0.12em; padding: 6px 10px; border-radius: 8px; right: 14px; background: #12AFE0; color: #04193A">AFTER</span>
-<input type="range" min="0" max="100" value="50" aria-label="Compare Mattress before and after" style="position: absolute; left: 0; bottom: 0; width: 100%; height: 44px; opacity: 0; margin: 0; pointer-events: none">
-</div>
-<figcaption style="padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; gap: 12px">
-<span><strong style="display: block; font-family: 'Plus Jakarta Sans', Arial, sans-serif; font-size: 19px">Mattress</strong><span style="color: #9FB6D4; font-size: 14px">Sweat, dust and odors drawn out.</span></span>
-<span style="color: #12AFE0; font-weight: 700; font-size: 13px; white-space: nowrap">Drag to compare ↔</span>
-</figcaption>
-</figure>
-
 <div style="display: flex; justify-content: center; align-items: center; gap: 6px; margin-top: 18px">
 
 <button type="button" aria-label="Show Sofa" style="width: 44px; height: 44px; border: 0; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center; cursor: pointer"><span style="display: block; height: 12px; border-radius: 999px; transition: width .2s; width: 34px; background: #12AFE0"></span></button>
 
 <button type="button" aria-label="Show Carpet" style="width: 44px; height: 44px; border: 0; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center; cursor: pointer"><span style="display: block; height: 12px; border-radius: 999px; transition: width .2s; width: 12px; background: #2A5287"></span></button>
-
-<button type="button" aria-label="Show Mattress" style="width: 44px; height: 44px; border: 0; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center; cursor: pointer"><span style="display: block; height: 12px; border-radius: 999px; transition: width .2s; width: 12px; background: #2A5287"></span></button>
 
 </div>
 </div>
@@ -1212,9 +1192,8 @@ class Component extends DCLogic {
       baCards: [
         { id: 'ba-sofa', name: 'Sofa', caption: 'Cushions, arms and backs refreshed.', after: 'assets/img/sofa-after.jpg', before: 'assets/img/sofa-before.jpg', pos: 'center', fake: false, filter: '', alt: 'Beige sofa after deep cleaning' },
         { id: 'ba-carpet', name: 'Carpet', caption: 'Traffic lanes and spots lifted.', after: 'assets/img/carpet-after.jpg', before: 'assets/img/carpet-before.jpg', pos: 'center 70%', fake: false, filter: '', alt: 'Living room carpet after deep cleaning' },
-        { id: 'ba-mattress', name: 'Mattress', caption: 'Sweat, dust and odors drawn out.', after: 'assets/img/mattress-after.jpg', before: 'assets/img/mattress-before.jpg', pos: 'center 65%', fake: false, filter: '', alt: 'Mattress after deep cleaning' }
       ].map((c, i) => Object.assign(c, { show: i === tab ? '' : 'display: none' })),
-      baDots: ['Sofa', 'Carpet', 'Mattress'].map((n, i) => ({ name: n, pick: () => this.setState({ baTab: i }), style: 'display: block; height: 12px; border-radius: 999px; transition: width .2s; ' + (i === tab ? 'width: 34px; background: #12AFE0' : 'width: 12px; background: #2A5287') })),
+      baDots: ['Sofa', 'Carpet'].map((n, i) => ({ name: n, pick: () => this.setState({ baTab: i }), style: 'display: block; height: 12px; border-radius: 999px; transition: width .2s; ' + (i === tab ? 'width: 34px; background: #12AFE0' : 'width: 12px; background: #2A5287') })),
       baPhoto: ba[tab].photo,
       baBefore: cur.before || cur.photo,
       baFake: !cur.before,

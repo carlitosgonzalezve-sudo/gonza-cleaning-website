@@ -512,9 +512,8 @@ class Component extends DCLogic {
       baCards: [
         { id: 'ba-sofa', name: 'Sofa', caption: 'Cushions, arms and backs refreshed.', after: 'assets/img/sofa-after.jpg', before: 'assets/img/sofa-before.jpg', pos: 'center', fake: false, filter: '', alt: 'Beige sofa after deep cleaning' },
         { id: 'ba-carpet', name: 'Carpet', caption: 'Traffic lanes and spots lifted.', after: 'assets/img/carpet-after.jpg', before: 'assets/img/carpet-before.jpg', pos: 'center 70%', fake: false, filter: '', alt: 'Living room carpet after deep cleaning' },
-        { id: 'ba-mattress', name: 'Mattress', caption: 'Sweat, dust and odors drawn out.', after: 'assets/img/mattress-after.jpg', before: 'assets/img/mattress-before.jpg', pos: 'center 65%', fake: false, filter: '', alt: 'Mattress after deep cleaning' }
       ].map((c, i) => Object.assign(c, { show: i === tab ? '' : 'display: none' })),
-      baDots: ['Sofa', 'Carpet', 'Mattress'].map((n, i) => ({ name: n, pick: () => this.setState({ baTab: i }), style: 'display: block; height: 12px; border-radius: 999px; transition: width .2s; ' + (i === tab ? 'width: 34px; background: #12AFE0' : 'width: 12px; background: #2A5287') })),
+      baDots: ['Sofa', 'Carpet'].map((n, i) => ({ name: n, pick: () => this.setState({ baTab: i }), style: 'display: block; height: 12px; border-radius: 999px; transition: width .2s; ' + (i === tab ? 'width: 34px; background: #12AFE0' : 'width: 12px; background: #2A5287') })),
       baPhoto: ba[tab].photo,
       baBefore: cur.before || cur.photo,
       baFake: !cur.before,
