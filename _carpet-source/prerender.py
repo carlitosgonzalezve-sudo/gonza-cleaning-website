@@ -3,7 +3,7 @@
 import asyncio, sys, pathlib, subprocess, time
 from playwright.async_api import async_playwright
 ROOT = pathlib.Path(sys.argv[1])          # repo root (served as /)
-PAGES = sorted((ROOT / 'carpet-upholstery').rglob('index.html'))
+PAGES = sorted(f for f in (ROOT / 'carpet-upholstery').rglob('index.html') if '<x-dc>' in f.read_text())
 async def main():
     srv = subprocess.Popen([sys.executable, '-m', 'http.server', '8799'], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     time.sleep(1)

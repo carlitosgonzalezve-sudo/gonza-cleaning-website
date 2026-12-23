@@ -26,6 +26,7 @@
     form.querySelectorAll('[name]').forEach(remember);
     const cfg = window.GONZA_CARPET_CONFIG || {};
     const data = Object.assign({}, store, pageInfo());
+    if (!data.sms_consent) data.sms_consent = 'no';
     if (!cfg.webhook) { console.warn('[Gonza] Form is OFF (no webhook in config.js). Data not sent:', data); return false; }
     try {
       await fetch(cfg.webhook, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });

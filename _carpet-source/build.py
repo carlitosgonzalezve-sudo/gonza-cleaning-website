@@ -19,6 +19,12 @@ BLOBS = {
 }
 CITIES = ['Apex', 'Cary', 'Chapel-Hill', 'Clayton', 'Durham', 'Fuquay-Varina', 'Garner', 'Holly-Springs',
           'Knightdale', 'Morrisville', 'Raleigh', 'Wake-Forest']
+CONSENT = ('<div style="display: flex; flex-direction: column; gap: 10px; font-size: 13px; line-height: 1.45; color: #43536B; font-weight: 400; text-align: left">'
+  '<label style="display: flex; gap: 10px; align-items: flex-start"><input type="checkbox" name="terms_consent" value="yes" required style="width: 18px; height: 18px; margin: 2px 0 0; flex: none">'
+  '<span>I accept the <a href="/terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a> and acknowledge the <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>'
+  '<label style="display: flex; gap: 10px; align-items: flex-start"><input type="checkbox" name="sms_consent" value="yes" style="width: 18px; height: 18px; margin: 2px 0 0; flex: none">'
+  '<span>I agree to receive text messages from GONZA Cleaning Services LLC about my quote, scheduling, appointment reminders and service updates at the phone number provided. Message frequency varies. Message &amp; data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase.</span></label>'
+  '</div>')
 slug = lambda c: c.lower().replace(' ', '-')
 
 def page(src, dest_dir, depth, title, desc, canonical, city=None):
@@ -85,6 +91,15 @@ def page(src, dest_dir, depth, title, desc, canonical, city=None):
     h = h.replace('<input type="checkbox" style="width: 18px; height: 18px; margin: 0">{{k}}', '<input name="services" value="{{k}}" type="checkbox" style="width: 18px; height: 18px; margin: 0">{{k}}')
     h = h.replace('Rooms, pieces or stains<textarea rows="3"', 'Rooms, pieces or stains<textarea name="details" rows="3"')
     h = h.replace('Photos (optional)<input type="file" accept="image/*" multiple', 'Photos (optional)<input name="photos" type="file" accept="image/*" multiple')
+    h = h.replace('<input name="email" type="email" required="required" autocomplete="email" style="border: 1.5px solid #D5E2EE; border-radius: 12px; padding: 13px 14px; font-size: 15px"></label>\n<div style="display: flex; gap: 10px">',
+                  '<input name="email" type="email" required="required" autocomplete="email" style="border: 1.5px solid #D5E2EE; border-radius: 12px; padding: 13px 14px; font-size: 15px"></label>\n' + CONSENT + '\n<div style="display: flex; gap: 10px">')
+    h = h.replace('<p style="margin: 0; font-size: 12px; color: #5B6B82; text-align: center">By sending, you agree to receive texts about your quote. Reply STOP to opt out.</p>\n', '')
+    # big quote form
+    h = h.replace('<button type="submit" style="background: #062451; color: #FFFFFF; border: 0; border-radius: 999px; padding: 18px; font-weight: 700; font-size: 16px; cursor: pointer">Request my free quote</button>',
+                  CONSENT + '\n<button type="submit" style="background: #062451; color: #FFFFFF; border: 0; border-radius: 999px; padding: 18px; font-weight: 700; font-size: 16px; cursor: pointer">Request my free quote</button>')
+    h = h.replace('By sending, you agree to receive texts from Gonza about your quote. Reply STOP anytime. Faster:', 'Faster:')
+    # guides open their pages
+    h = h.replace('<a href="#guides" style="background: #FFFFFF; border: 1px solid #E3ECF4; border-radius: 20px; padding: 26px;', '<a href="guides/{{g.slug}}/" style="background: #FFFFFF; border: 1px solid #E3ECF4; border-radius: 20px; padding: 26px;')
     # city form
     if city:
         h = h.replace('<form id="quote" style=', '<form id="quote" data-send data-standalone style=')
@@ -92,8 +107,7 @@ def page(src, dest_dir, depth, title, desc, canonical, city=None):
         h = h.replace('Mobile phone<input type="tel" autocomplete="tel"', 'Mobile phone<input name="phone" type="tel" autocomplete="tel" required')
         h = h.replace('What needs cleaning?<textarea rows="3"', 'What needs cleaning?<textarea name="details" rows="3"')
         h = h.replace('<button type="button" style="background: #062451; color: #FFFFFF; border: 0; border-radius: 999px; padding: 18px; font-weight: 700; font-size: 16px; cursor: pointer">Send my request</button>',
-                      '<button type="submit" style="background: #062451; color: #FFFFFF; border: 0; border-radius: 999px; padding: 18px; font-weight: 700; font-size: 16px; cursor: pointer">Send my request</button>'
-                      '<p style="margin: 0; font-size: 13px; color: #43536B">By sending, you agree to receive texts from Gonza about your quote. Reply STOP anytime.</p>')
+                      CONSENT + '<button type="submit" style="background: #062451; color: #FFFFFF; border: 0; border-radius: 999px; padding: 18px; font-weight: 700; font-size: 16px; cursor: pointer">Send my request</button>')
     # drop the hidden sample block that was never shown
     h = re.sub(r'<div style="display: none">\s*<figure style="margin: 0">.*?</figure>', '<div style="display: none">', h, flags=re.S)
     h = h.replace('<x-dc>', '<x-dc><template>', 1).replace('</x-dc>', '</template></x-dc>', 1)
@@ -117,6 +131,7 @@ def main():
         name = c.replace('-', ' ') if c != 'Fuquay-Varina' else c
         page(f'City-{c}.html', slug(c), 1, f'Carpet & Upholstery Cleaning in {name}, NC | Gonza',
              f'Owner-operated carpet, sofa and mattress cleaning in {name}, NC. Free quote from a photo, usually the same day.', SITE + slug(c) + '/', city=name)
+    sys.path.insert(0, str(SRC)); import guides; guides.build(OUT, SITE)
     print('built', sorted(p.parent.name or '(main)' for p in OUT.rglob('index.html')))
 
 main()
