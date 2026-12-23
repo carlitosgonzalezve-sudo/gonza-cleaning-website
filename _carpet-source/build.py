@@ -39,7 +39,8 @@ def page(src, dest_dir, depth, title, desc, canonical, city=None):
         f'<script src="{assets}gonza-forms.js" defer></script>\n'
         f'<script src="{assets}dc-lite.js" defer></script>\n'
         f'<script>window.GONZA_CITY_BASE={json.dumps(up)};</script>\n'
-        f'<script src="{assets}links.js" defer></script>'
+        f'<script src="{assets}links.js" defer></script>\n'
+        f'<script src="{assets}ba.js" defer></script>'
     )
     h = h.replace('<script src="./support.js"></script>', head)
     h = re.sub(r'<title>[^<]*</title>', f'<title>{title}</title>', h)
@@ -106,7 +107,7 @@ def main():
         shutil.rmtree(OUT)
     (OUT / 'assets').mkdir(parents=True)
     shutil.copytree(SRC / 'img', OUT / 'assets' / 'img')
-    for f in ['dc-lite.js', 'gonza-forms.js', 'links.js', 'config.js']:
+    for f in ['dc-lite.js', 'gonza-forms.js', 'links.js', 'config.js', 'ba.js']:
         shutil.copy(SRC / f, OUT / 'assets' / f)
     page('Main.html', '', 0, 'Carpet, Sofa & Mattress Cleaning in Raleigh, NC | Gonza Carpet & Upholstery Care',
          'Owner-operated hot-water extraction for carpets, sofas, sectionals and mattresses in Raleigh, Durham, Cary and the Triangle. Free quote from a photo.', SITE)

@@ -104,6 +104,7 @@
     try { const d = JSON.parse(script.getAttribute('data-props') || '{}'); for (const k in d) if (d[k] && 'default' in d[k]) props[k] = d[k].default; } catch (e) {}
     const Component = new Function('DCLogic', script.textContent + '\nreturn Component;')(DCLogic);
     comp = new Component(props);
+    window.__dcComponent = comp;
     root = document.getElementById('dc-root');
     if (!root) { root = document.createElement('div'); root.id = 'dc-root'; x.parentNode.insertBefore(root, x); }
     x.style.display = 'none';

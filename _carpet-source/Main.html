@@ -223,18 +223,20 @@ input,select,textarea{font:inherit}
 <button type="button" onClick="{{t.pick}}" style="{{t.style}}">{{t.name}}</button>
 </sc-for>
 </div>
-<div style="position: relative; height: clamp(300px, 46vw, 520px); border-radius: 24px; overflow: hidden; border: 1px solid #1E4A85; background: #0C3166">
-<img src="{{baPhoto}}" alt="{{baAlt}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
-<div style="{{beforeStyle}}">
-<img src="{{baPhoto}}" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(0.6) sepia(0.45) brightness(0.8) contrast(0.92)">
+<div data-ba style="position: relative; height: clamp(300px, 46vw, 520px); border-radius: 24px; overflow: hidden; border: 1px solid #1E4A85; background: #0C3166; touch-action: pan-y; cursor: ew-resize; user-select: none; -webkit-user-select: none">
+<img src="{{baPhoto}}" alt="{{baAlt}}" draggable="false" style="{{baImgStyle}}">
+<div data-ba-before style="{{beforeStyle}}">
+<img src="{{baBefore}}" alt="" aria-hidden="true" draggable="false" style="{{baBeforeImgStyle}}">
+<sc-if value="{{baFake}}">
 <div style="position: absolute; inset: 0; pointer-events: none; background: radial-gradient(9% 7% at 34% 52%, rgba(74,48,20,0.55), rgba(74,48,20,0) 70%), radial-gradient(6% 5% at 58% 44%, rgba(60,40,18,0.5), rgba(60,40,18,0) 70%), radial-gradient(12% 8% at 46% 66%, rgba(85,60,30,0.45), rgba(85,60,30,0) 70%), radial-gradient(5% 4% at 70% 60%, rgba(50,34,14,0.55), rgba(50,34,14,0) 70%), radial-gradient(7% 9% at 24% 38%, rgba(95,70,40,0.4), rgba(95,70,40,0) 70%), linear-gradient(rgba(90,70,45,0.18), rgba(90,70,45,0.28))"></div>
+</sc-if>
 </div>
-<div style="{{lineStyle}}"></div>
+<div data-ba-line style="{{lineStyle}}"><span aria-hidden="true" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 52px; height: 52px; border-radius: 999px; background: #FFFFFF; box-shadow: 0 8px 24px rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#062451" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
 <span style="position: absolute; top: 16px; left: 16px; background: rgba(4,25,58,0.85); color: #FFFFFF; font-size: 12px; font-weight: 800; letter-spacing: 0.12em; padding: 7px 12px; border-radius: 8px">BEFORE</span>
 <span style="position: absolute; top: 16px; right: 16px; background: #12AFE0; color: #04193A; font-size: 12px; font-weight: 800; letter-spacing: 0.12em; padding: 7px 12px; border-radius: 8px">AFTER</span>
-<input type="range" min="0" max="100" value="{{baPos}}" onInput="{{setPos}}" aria-label="Drag to compare before and after" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0">
+<input type="range" min="0" max="100" value="{{baPos}}" onInput="{{setPos}}" aria-label="Drag to compare before and after" style="position: absolute; left: 0; bottom: 0; width: 100%; height: 44px; opacity: 0; margin: 0; pointer-events: none">
 </div>
-<p style="margin: 0; text-align: center; color: #9FB6D4; font-size: 14px">Drag the slider to see the difference.</p>
+<p style="margin: 0; text-align: center; color: #9FB6D4; font-size: 14px">Drag across the photo to see the difference.</p>
 </div>
 <div style="display: none">
 <figure style="margin: 0">
@@ -455,10 +457,12 @@ class Component extends DCLogic {
     const pos = st.baPos == null ? 50 : st.baPos;
     const tab = st.baTab || 0;
     const ba = [
+      { name: 'Carpet', photo: 'assets/img/carpet-after.jpg', before: 'assets/img/carpet-before.jpg', pos: 'center 75%', alt: 'Living room carpet after deep cleaning' },
       { name: 'Sofa', photo: '/_blob/6643f93b9c8b97a39f1403ca769338e0', alt: 'Sofa cushion after deep cleaning' },
-      { name: 'Carpet', photo: '/_blob/7102748236a23c87f85a81e94969e663', alt: 'Living room carpet after deep cleaning' },
       { name: 'Mattress', photo: '/_blob/b68badd110539e1e021ae4a4a91b93ea', alt: 'Mattress after deep cleaning' }
     ];
+    const cur = ba[st.baTab || 0];
+    const imgBase = 'position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; object-position: ' + (cur.pos || 'center');
     const names = ['Service', 'Details', 'Contact'];
     const icons = {
       sofa: 'M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3M3 11h18v6H3zM5 17v2M19 17v2',
@@ -499,6 +503,10 @@ class Component extends DCLogic {
       sendHero: (e) => { e.preventDefault(); this.setState({ heroSent: true }); },
       baTabs: ba.map((t, i) => ({ name: t.name, pick: () => this.setState({ baTab: i }), style: 'border-radius: 999px; padding: 11px 22px; font-weight: 700; font-size: 14px; cursor: pointer; font-family: inherit; min-height: 44px; ' + (i === tab ? 'background: #12AFE0; color: #04193A; border: 1.5px solid #12AFE0' : 'background: transparent; color: #FFFFFF; border: 1.5px solid #2A5287') })),
       baPhoto: ba[tab].photo,
+      baBefore: cur.before || cur.photo,
+      baFake: !cur.before,
+      baImgStyle: imgBase,
+      baBeforeImgStyle: imgBase + (cur.before ? '' : '; filter: saturate(0.6) sepia(0.45) brightness(0.8) contrast(0.92)'),
       baAlt: ba[tab].alt,
       baPos: String(pos),
       setPos: (e) => this.setState({ baPos: Number(e.target.value) }),
